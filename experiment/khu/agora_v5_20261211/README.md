@@ -2,6 +2,18 @@
 
 동결된 V5 1,008개 결과를 같은 조건·동일 제어 일정 기준 732개 실행으로 묶었습니다. 각 실행은 1개 CPU에서 처리합니다. 한 원본 run의 모든 방법·horizon·재사용 조건은 같은 장비에 배치됩니다. LLM/GNN 재호출은 없습니다.
 
+## 장비별 배분
+
+| 장비 | 총 작업 | 동시 실행 | 차수 | 마지막 차수 |
+|---|---:|---:|---:|---:|
+| PC1 | 137 | 16 | 9 | 9 |
+| PC2 | 189 | 22 | 9 | 13 |
+| PC3 | 119 | 14 | 9 | 7 |
+| PC4 | 104 | 12 | 9 | 8 |
+| Server | 183 | 28 | 7 | 15 |
+
+PC의 동시 실행 수와 모든 작업 매핑은 유지했습니다. 서버는 28개씩 실행하여 PC보다 두 차수가 적습니다. 차수는 `ceil(총 작업 / 동시 실행)`이며 마지막 부분 차수도 포함합니다. 실제 큐는 빈 슬롯이 생기는 즉시 다음 작업을 실행합니다.
+
 ## PC 1–4
 
 기존 WSL 저장소에서 실행합니다. PC2 예시이며 각 PC에서 PC1/PC2/PC3/PC4 중 자신의 이름만 사용합니다.
@@ -31,7 +43,7 @@ docker logs -f agora-v5-server
 bash experiment/khu/agora_v5_20261211/Server/status.sh
 ```
 
-기존 `agora-rq3:cpu-v1` 이미지와 `~/xapp_conflict_experiments/inputs/scenarios/khu-real/ret_caches`를 사용합니다. 서버에서 재빌드하지 않습니다. 21개 동시 실행이며 출력은 `~/xapp_conflict_experiments/agora_v5_20261211/Server/`입니다. 컨테이너가 종료된 뒤 실패 작업을 재개하려면 로그 확인 후 `docker rm agora-v5-server`와 `Server/run.sh --retry-failed`를 실행합니다. 결과는 호스트에 남습니다.
+기존 `agora-rq3:cpu-v1` 이미지와 `~/xapp_conflict_experiments/inputs/scenarios/khu-real/ret_caches`를 사용합니다. 서버에서 재빌드하지 않습니다. 28개 동시 실행이며 출력은 `~/xapp_conflict_experiments/agora_v5_20261211/Server/`입니다. 컨테이너가 종료된 뒤 실패 작업을 재개하려면 로그 확인 후 `docker rm agora-v5-server`와 `Server/run.sh --retry-failed`를 실행합니다. 결과는 호스트에 남습니다.
 
 ## 결과 반환
 

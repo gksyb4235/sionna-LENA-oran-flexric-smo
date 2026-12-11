@@ -15,7 +15,7 @@ args=(run --init --network none --read-only --cap-drop ALL --security-opt no-new
  --mount "type=bind,src=$cache,dst=/cache_source,readonly"
  --mount "type=bind,src=$output,dst=/results"
  -e AGORA_DOCKER=1 -e AGORA_NS3_ROOT=/opt/agora -e AGORA_OUTPUT=/results
- --cpus "${AGORA_CPUS:-21}" --entrypoint python3)
+ --cpus "${AGORA_CPUS:-28}" --entrypoint python3)
 if [[ -n "${AGORA_MEMORY:-}" ]]; then args+=(--memory "$AGORA_MEMORY" --memory-swap "$AGORA_MEMORY"); fi
 if [[ -n "${AGORA_CPUSET:-}" ]]; then args+=(--cpuset-cpus "$AGORA_CPUSET"); fi
 if [[ "$mode" == --launch ]]; then

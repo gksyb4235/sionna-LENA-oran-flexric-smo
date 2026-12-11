@@ -640,7 +640,7 @@
       ]
     },
     "Server": {
-      "workers": 21,
+      "workers": 28,
       "cores_per_job": 1,
       "ids": [
         9,
@@ -849,5 +849,12 @@
         "gnn_0487"
       ]
     }
+  },
+  "cycle_policy": {
+    "pc_cycles": 9,
+    "server_cycles": 7,
+    "difference": 2,
+    "definition": "ceil(job_count / workers), including the partial last wave",
+    "existing_job_assignments_preserved": true
   }
 }
